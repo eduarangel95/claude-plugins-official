@@ -1,0 +1,8 @@
+{
+  "name": "estudio-video",
+  "description": "Internal AI video studio with no subscription or credits: text/image-to-video, keyframes, character references, video editing, captions, voice-over and multi-format export, using open-weight models and ffmpeg.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Internal"
+  }
+}
