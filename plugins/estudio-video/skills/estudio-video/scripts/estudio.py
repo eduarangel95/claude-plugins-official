@@ -480,7 +480,12 @@ def inicios(planos):
 
 
 def cortes_subtitulo(texto, ini, dur, ancho):
-    trozos = textwrap.wrap(" ".join(texto.split()), ancho)
+    texto = " ".join(texto.split())
+    trozos = textwrap.wrap(texto, ancho)
+    # Estrecha el ancho mientras no aparezcan más cortes: evita una palabra suelta al final.
+    while ancho > 12 and len(textwrap.wrap(texto, ancho - 1)) == len(trozos):
+        ancho -= 1
+        trozos = textwrap.wrap(texto, ancho)
     total, t = sum(len(x) for x in trozos) or 1, ini
     for x in trozos:
         fin = t + dur * len(x) / total
